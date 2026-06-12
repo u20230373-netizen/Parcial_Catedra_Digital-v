@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup Creativo - Rutas Cuscatlecas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azul-sv: #0047AB; 
+            --blanco-sv: #FFFFFF;
+            --azul-claro: #EBF3FF; 
+            --oro-escudo: #F2A900; 
+            --texto-oscuro: #1A2530;
+            --font-titulos: 'Montserrat', sans-serif;
+            --font-cuerpo: 'Open Sans', sans-serif;
+        }
+
+        /* ESTO HACE QUE EL DESPLAZAMIENTO SEA SUAVE */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--blanco-sv);
+            font-family: var(--font-cuerpo);
+            color: var(--texto-oscuro);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-titulos);
+            color: var(--azul-sv);
+            text-transform: uppercase;
+        }
+
+        /* NAVBAR FLOTANTE CREATIVO */
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin: 20px auto;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 71, 171, 0.1);
+            padding: 10px 30px;
+            width: 90%;
+            position: fixed;
+            top: 0;
+            left: 5%;
+            z-index: 1000;
+        }
+        .navbar-custom .navbar-brand {
+            font-family: var(--font-titulos);
+            color: var(--azul-sv);
+            font-size: 1.5rem;
+        }
+        .navbar-custom .nav-link {
+            color: var(--texto-oscuro);
+            font-weight: 600;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--azul-sv);
+        }
+
+        /* HÉROE (CABECERA) */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 71, 171, 0.6), rgba(0, 71, 171, 0.3)), 
+                        url('https://images.unsplash.com/photo-1589308454676-96c21e0eb718?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+            padding-top: 80px;
+        }
+        .hero-content h1 {
+            color: var(--blanco-sv);
+            font-size: 4rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            color: var(--blanco-sv);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* BOTONES CREATIVOS */
+        .btn-oro {
+            background-color: var(--oro-escudo);
+            color: var(--texto-oscuro);
+            font-family: var(--font-titulos);
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(242, 169, 0, 0.4);
+            text-decoration: none; /* Quita el subrayado de los enlaces */
+            display: inline-block;
+        }
+        .btn-oro:hover {
+            background-color: #d19200;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        /* TARJETAS DE RUTA */
+        .ruta-card {
+            border: none;
+            border-radius: 20px;
+            background: var(--blanco-sv);
+            box-shadow: 0 15px 35px rgba(0, 71, 171, 0.08);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .ruta-card:hover {
+            transform: scale(1.03) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 71, 171, 0.15);
+        }
+        .ruta-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 20px 20px 0 0;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%); 
+        }
+        .card-body {
+            padding: 25px;
+        }
+        @media (min-width: 768px) {
+            .card-offset-1 { margin-top: 40px; }
+            .card-offset-2 { margin-top: 80px; }
+        }
+
+        /* SECCIÓN DE DETALLE - BLOBS */
+        .detalle-section {
+            background-color: var(--azul-claro);
+            padding: 100px 0;
+            border-radius: 50px;
+            margin: 50px 20px;
+        }
+        .blob-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            box-shadow: -20px 20px 0px var(--azul-sv);
+            animation: morph 8s ease-in-out infinite;
+        }
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+        }
+
+        .info-box {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 8px solid var(--oro-escudo);
+        }
+
+        footer {
+            background-color: var(--azul-sv);
+            color: white;
+            padding: 50px 0 20px 0;
+            text-align: center;
+            border-radius: 50px 50px 0 0;
+        }
+
+        /* Compensación para que el menú flotante no tape los títulos al hacer scroll */
+        .scroll-offset {
+            scroll-margin-top: 100px;
+        }
+    </style>
+</head>
+<body id="inicio">
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#inicio">Rutas<span style="color: var(--oro-escudo);">SV</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#destinos">Explorar Destinos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#comunidad">Nuestra Comunidad</a></li>
+                </ul>
+                <a href="#contacto" class="btn btn-oro">Unirse como Guía</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>El Pulgarcito<br>Al Descubierto</h1>
+            <p>Descubre los destinos ecoturísticos más impresionantes de El Salvador. Desde cráteres humeantes hasta cascadas ocultas, todo en un solo lugar.</p>
+            <a href="#destinos" class="btn btn-oro mt-3">Comenzar Aventura</a>
+        </div>
+    </div>
+
+    <div id="destinos" class="container scroll-offset" style="margin-top: -50px; z-index: 10; position: relative;">
+        <div class="row text-center mb-5 mt-5 pt-5">
+            <div class="col">
+                <h2 style="font-size: 2.5rem;">Destinos Populares</h2>
+                <p class="text-muted">La belleza de nuestra tierra azul y blanco</p>
+            </div>
+        </div>
+        
+        <div class="row g-4 px-3">
+            <div class="col-md-4">
+                <div class="card ruta-card">
+                    <img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="ruta-img" alt="Lago de Coatepeque">
+                    <div class="card-body">
+                        <span class="badge" style="background-color: var(--azul-sv);">Relajante</span>
+                        <h4 class="mt-3">Lago de Coatepeque</h4>
+                        <p class="text-muted small">Aguas de origen volcánico perfectas para kayak y relajación.</p>
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold" style="color: var(--azul-sv); font-size: 1.2rem;">$15</span>
+                            <a href="coatepeque.html" style="color: var(--oro-escudo); font-weight: bold; text-decoration: none;">Ver más &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4 card-offset-1">
+                <div class="card ruta-card" style="border: 3px solid var(--oro-escudo);">
+                    <img src="crater ilamatepec.jpg" class="ruta-img" alt="Volcán Ilamatepec">
+                    <div class="card-body">
+                        <span class="badge bg-danger">Aventura</span>
+                        <h4 class="mt-3">Cráter Ilamatepec</h4>
+                        <p class="text-muted small">Escala el volcán más alto de Santa Ana y maravíllate con su laguna sulfurosa.</p>
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold" style="color: var(--azul-sv); font-size: 1.2rem;">$25</span>
+                            <a href="ilamatepec.html" style="color: var(--oro-escudo); font-weight: bold; text-decoration: none;">Ver más &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4 card-offset-2">
+                <div class="card ruta-card">
+                    <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="ruta-img" alt="Cascadas">
+                    <div class="card-body">
+                        <span class="badge" style="background-color: var(--azul-sv);">Acuático</span>
+                        <h4 class="mt-3">Ruta de las Cascadas</h4>
+                        <p class="text-muted small">Adéntrate en los senderos de Juayúa y refréscate en aguas cristalinas.</p>
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold" style="color: var(--azul-sv); font-size: 1.2rem;">$20</span>
+                            <a href="cascadas.html" style="color: var(--oro-escudo); font-weight: bold; text-decoration: none;">Ver más &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="comunidad" class="detalle-section container-fluid px-lg-5 scroll-offset">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0 text-center">
+                <img src="suchitoto.jpg" class="blob-img" alt="Pueblos Vivos">
+            </div>
+            
+            <div class="col-lg-6 px-lg-5">
+                <h2 style="font-size: 3rem;">Conecta con la<br><span style="color: var(--oro-escudo);">Cultura Local</span></h2>
+                <p class="mt-4 mb-4 fs-5 text-muted">No solo ofrecemos senderos, conectamos a los turistas con guías certificados de las comunidades locales. Vive una experiencia auténtica y segura mientras apoyas la economía de nuestra gente.</p>
+                
+                <div class="info-box mb-4">
+                    <h4 style="font-size: 1.2rem; margin-bottom: 10px;">¿Por qué reservar aquí?</h4>
+                    <ul class="list-unstyled mb-0 text-muted">
+                        <li class="mb-2">✔️ Guías 100% salvadoreños y certificados.</li>
+                        <li class="mb-2">✔️ Rutas verificadas para tu seguridad.</li>
+                        <li>✔️ Precios justos sin intermediarios.</li>
+                    </ul>
+                </div>
+
+                <a href="guias.html" class="btn btn-oro btn-lg">Contactar Guías Locales</a>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contacto">
+        <div class="container">
+            <h3 style="color: white;">Rutas<span style="color: var(--oro-escudo);">SV</span></h3>
+            <p>Diseño Digital V - Universidad Autónoma de Santa Ana (UNASA)</p>
+            <p class="mb-1">¿Eres guía y quieres unirte? Escríbenos a: <strong>info@rutassv.com</strong></p>
+            <p class="small opacity-50 mt-3">&copy; 2026 El Salvador, Centroamérica.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

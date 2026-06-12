@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guías Locales - RutasSV</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --azul-sv: #0047AB;
+            --blanco-sv: #FFFFFF;
+            --azul-claro: #EBF3FF;
+            --oro-escudo: #F2A900;
+            --texto-oscuro: #1A2530;
+
+            --font-titulos: 'Montserrat', sans-serif;
+            --font-cuerpo: 'Open Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--blanco-sv);
+            font-family: var(--font-cuerpo);
+            color: var(--texto-oscuro);
+            overflow-x: hidden;
+        }
+
+        h1,h2,h3,h4 {
+            font-family: var(--font-titulos);
+            color: var(--azul-sv);
+            text-transform: uppercase;
+        }
+
+        .navbar-custom{
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            margin:20px auto;
+            border-radius:50px;
+            box-shadow:0 10px 30px rgba(0,71,171,.1);
+            padding:10px 30px;
+            width:90%;
+            position:fixed;
+            top:0;
+            left:5%;
+            z-index:1000;
+        }
+
+        .navbar-brand{
+            font-family:var(--font-titulos);
+            color:var(--azul-sv);
+            font-size:1.5rem;
+        }
+
+        .hero-section{
+            height:70vh;
+            background:
+            linear-gradient(rgba(0,71,171,.65),rgba(0,71,171,.55)),
+            url('https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1920&q=80');
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+
+            clip-path: polygon(0 0,100% 0,100% 85%,0 100%);
+        }
+
+        .hero-content h1{
+            color:white;
+            font-size:4rem;
+            text-shadow:2px 2px 10px rgba(0,0,0,.4);
+        }
+
+        .hero-content p{
+            color:white;
+            max-width:700px;
+            margin:auto;
+            font-size:1.2rem;
+        }
+
+        .btn-oro{
+            background:var(--oro-escudo);
+            color:var(--texto-oscuro);
+            border:none;
+            border-radius:30px;
+            padding:12px 30px;
+            font-family:var(--font-titulos);
+            transition:.3s;
+            text-decoration:none;
+            display:inline-block;
+        }
+
+        .btn-oro:hover{
+            background:#d19100;
+            color:white;
+            transform:translateY(-3px);
+        }
+
+        .guia-card{
+            border:none;
+            border-radius:25px;
+            overflow:hidden;
+            box-shadow:0 15px 35px rgba(0,71,171,.08);
+            transition:.4s;
+            height:100%;
+        }
+
+        .guia-card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 20px 40px rgba(0,71,171,.15);
+        }
+
+        .guia-img{
+            height:280px;
+            object-fit:cover;
+        }
+
+        .section-title{
+            margin-top:100px;
+            margin-bottom:60px;
+        }
+
+        footer{
+            background:var(--azul-sv);
+            color:white;
+            padding:50px 0 20px;
+            margin-top:80px;
+            border-radius:50px 50px 0 0;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="index.html">
+            Rutas<span style="color:#F2A900;">SV</span>
+        </a>
+
+        <div class="ms-auto">
+
+            <a href="rutas cuscatecas.html" class="btn btn-oro">
+                Volver al Inicio
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <h1>Guías Locales</h1>
+
+        <p>
+            Conecta con expertos certificados que te acompañarán
+            en las mejores aventuras de El Salvador.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- GUIAS -->
+
+<div class="container section-title">
+
+    <div class="text-center">
+
+        <h2>Nuestros Guías Destacados</h2>
+
+        <p class="text-muted">
+            Conocimiento local, experiencia y pasión por mostrar lo mejor del país.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card guia-card">
+
+                <img src="Carlos.jpg"
+                class="guia-img">
+
+                <div class="card-body">
+
+                    <h4>Carlos Hernández</h4>
+
+                    <p>
+                        Especialista en volcanes y senderismo.
+                        Más de 8 años guiando turistas nacionales e internacionales.
+                    </p>
+
+                    <p>
+                        📍 Santa Ana
+                    </p>
+
+                    <a href="guia carlos.html" class="btn btn-oro">
+                        Contactar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card guia-card">
+
+                <img src="Maria.jpg"
+                class="guia-img">
+
+                <div class="card-body">
+
+                    <h4>María López</h4>
+
+                    <p>
+                        Experta en rutas culturales,
+                        pueblos vivos y gastronomía salvadoreña.
+                    </p>
+
+                    <p>
+                        📍 Suchitoto
+                    </p>
+
+                    <a href="guia maria.html" class="btn btn-oro">
+                        Contactar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card guia-card">
+
+                <img src="Jose.jpg"
+                class="guia-img">
+
+                <div class="card-body">
+
+                    <h4>José Ramírez</h4>
+
+                    <p>
+                        Guía certificado en rutas acuáticas,
+                        cascadas y actividades de aventura.
+                    </p>
+
+                    <p>
+                        📍 Sonsonate
+                    </p>
+
+                    <a href="guia jose.html" class="btn btn-oro">
+                        Contactar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FORMULARIO -->
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-lg p-4 rounded-4">
+
+                <h2 class="text-center mb-4">
+                    Solicitar Información
+                </h2>
+
+                <form>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Correo</label>
+                        <input type="email" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Destino de interés</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Mensaje</label>
+                        <textarea class="form-control" rows="5"></textarea>
+                    </div>
+
+                    <button class="btn btn-oro">
+                        Enviar Solicitud
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <div class="container text-center">
+
+        <h3 style="color:white;">
+            Rutas<span style="color:#F2A900;">SV</span>
+        </h3>
+
+        <p>
+            Turismo sostenible y experiencias auténticas en El Salvador.
+        </p>
+
+        <p class="small opacity-50">
+            © 2026 RutasSV
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
